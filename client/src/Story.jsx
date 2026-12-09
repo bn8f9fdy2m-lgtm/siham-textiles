@@ -10,7 +10,7 @@ const NOTES = [
     kicker: 'A short guide',
     title: 'Choosing your first dirac',
     blurb: 'Fabric, fall and the fit that feels like you, from the first fitting to the final stitch.',
-    message: 'Hello Siham Textiles and Textiles, I would like help choosing my first dirac.',
+    message: 'Hello Siham Textiles, I would like help choosing my first dirac.',
   },
   {
     number: '02',
@@ -18,7 +18,7 @@ const NOTES = [
     kicker: 'Fabric notes',
     title: 'A note on drape',
     blurb: 'Why we choose soft, fluid cloth that moves with the day and settles beautifully.',
-    message: 'Hello Siham Textiles and Textiles, I would like to ask about your fabrics and drape.',
+    message: 'Hello Siham Textiles, I would like to ask about your fabrics and drape.',
   },
   {
     number: '03',
@@ -26,7 +26,7 @@ const NOTES = [
     kicker: 'Special days',
     title: 'Dressing for the celebration',
     blurb: 'What to wear for a wedding, a holiday or the quiet dinner in between.',
-    message: 'Hello Siham Textiles and Textiles, I would like help choosing an outfit for a special day.',
+    message: 'Hello Siham Textiles, I would like help choosing an outfit for a special day.',
   },
 ]
 
@@ -92,7 +92,7 @@ export default function Story() {
             <footer>
               <span>House note</span>
               <a
-                href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I would like to visit the house.')}
+                href={waLink(store.whatsapp, 'Hello Siham Textiles, I would like to visit the house.')}
                 target="_blank"
                 rel="noreferrer"
               >

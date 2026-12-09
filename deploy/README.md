@@ -1,4 +1,4 @@
-# Deploying Siham Textiles and Textiles
+# Deploying Siham Textiles
 
 This guide targets **Ubuntu 24.04**, **Node.js 24**, **Nginx**, **systemd**, **Let's Encrypt**, and **Cloudflare** in front of the origin. Replace `sihamtextiles.com`, `www.sihamtextiles.com`, and `SERVER_IP` with your own values.
 

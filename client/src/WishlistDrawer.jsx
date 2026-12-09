@@ -81,7 +81,7 @@ export default function WishlistDrawer() {
               className="text-link"
               href={waLink(
                 store.whatsapp,
-                'Hello Siham Textiles and Textiles, I would like help choosing a piece.',
+                'Hello Siham Textiles, I would like help choosing a piece.',
               )}
               target="_blank"
               rel="noreferrer"

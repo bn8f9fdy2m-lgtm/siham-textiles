@@ -2,7 +2,7 @@
 
 Last updated: 6 December 2026
 
-Siham Textiles and Textiles is a small atelier based in Addis Ababa, Ethiopia. This policy explains what we collect, why, who we share it with, and the choices you have. The public version is at `/privacy`.
+Siham Textiles is a small atelier based in Addis Ababa, Ethiopia. This policy explains what we collect, why, who we share it with, and the choices you have. The public version is at `/privacy`.
 
 ## What we collect
 

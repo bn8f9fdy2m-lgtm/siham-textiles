@@ -100,7 +100,7 @@ app.get('/api/config', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300')
   res.json({
     store: {
-      name: 'Siham Textiles and Textiles',
+      name: 'Siham Textiles',
       phone: config.STORE_PHONE,
       whatsapp: config.STORE_WHATSAPP,
       email: config.STORE_EMAIL,
@@ -161,7 +161,7 @@ if (config.IS_PROD && !SERVERLESS) {
 } else {
   app.get('/', (req, res) => {
     res.type('text/plain').send(
-      'Siham Textiles and Textiles API is running.\n\nStorefront: http://localhost:5173\nStudio:     http://localhost:5173/admin\n',
+      'Siham Textiles API is running.\n\nStorefront: http://localhost:5173\nStudio:     http://localhost:5173/admin\n',
     )
   })
 }
@@ -219,7 +219,7 @@ export default app
 
 if (!SERVERLESS) {
   const server = app.listen(config.PORT, '127.0.0.1', () => {
-    console.log(`\n  Siham Textiles and Textiles API · ${config.NODE_ENV}`)
+    console.log(`\n  Siham Textiles API · ${config.NODE_ENV}`)
     console.log(`  Listening on http://127.0.0.1:${config.PORT}`)
     if (!config.IS_PROD) {
       console.log('  Storefront  http://localhost:5173')

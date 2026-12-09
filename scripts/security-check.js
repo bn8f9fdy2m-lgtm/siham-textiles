@@ -44,7 +44,7 @@ function checkPrivate(label, target, maximum) {
 }
 
 console.log('')
-console.log('Siham Textiles and Textiles: security check')
+console.log('Siham Textiles: security check')
 console.log('')
 
 if (!fs.existsSync(envPath)) {

@@ -80,7 +80,7 @@ export default function Track() {
   return (
     <div className="legal-page track-page">
       <header className="legal-top">
-        <a className="wordmark" href="/" aria-label="Siham Textiles and Textiles home">
+        <a className="wordmark" href="/" aria-label="Siham Textiles home">
           <span className="wordmark-name">Siham</span>
           <span className="wordmark-k">
             Textiles<span className="wordmark-dot">.</span>
@@ -152,7 +152,7 @@ export default function Track() {
             <p className="track-help">
               Cannot find it?{' '}
               <a
-                href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I need help tracking my order.')}
+                href={waLink(store.whatsapp, 'Hello Siham Textiles, I need help tracking my order.')}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -238,7 +238,7 @@ export default function Track() {
                   className="button button-outline button-full"
                   href={waLink(
                     store.whatsapp,
-                    `Hello Siham Textiles and Textiles, I would like an update on order ${order.orderNumber}.`,
+                    `Hello Siham Textiles, I would like an update on order ${order.orderNumber}.`,
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -276,7 +276,7 @@ export default function Track() {
       </main>
 
       <footer className="legal-foot">
-        <span>Copyright 2026 Siham Textiles and Textiles. All rights reserved.</span>
+        <span>Copyright 2026 Siham Textiles. All rights reserved.</span>
         <a href="/privacy">Privacy</a>
       </footer>
     </div>

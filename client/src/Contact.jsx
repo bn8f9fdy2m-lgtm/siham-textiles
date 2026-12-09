@@ -29,7 +29,7 @@ export default function Contact() {
   return (
     <div className="legal-page contact-page">
       <header className="legal-top">
-        <a className="wordmark" href="/" aria-label="Siham Textiles and Textiles home">
+        <a className="wordmark" href="/" aria-label="Siham Textiles home">
           <span className="wordmark-name">Siham</span>
           <span className="wordmark-k">
             Textiles<span className="wordmark-dot">.</span>
@@ -51,7 +51,7 @@ export default function Contact() {
         <div className="contact-options">
           <a
             className="contact-option"
-            href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I have a question.')}
+            href={waLink(store.whatsapp, 'Hello Siham Textiles, I have a question.')}
             target="_blank"
             rel="noreferrer"
           >

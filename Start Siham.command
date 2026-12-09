@@ -1,10 +1,10 @@
 #!/bin/bash
-# Double-click this file in Finder to start the Siham Textiles and Textiles site.
+# Double-click this file in Finder to start the Siham Textiles site.
 cd "$(dirname "$0")" || exit 1
 export PATH="$HOME/.local/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 echo ""
-echo "  Siham Textiles and Textiles"
+echo "  Siham Textiles"
 echo "  ------------------------"
 echo ""
 

@@ -1,38 +1,59 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm run setup",
-  "buildCommand": "npm run build",
-  "outputDirectory": "client/dist",
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 30,
-      "memory": 1024
+  "services": {
+    "storefront": {
+      "root": "client",
+      "framework": "vite",
+      "installCommand": "npm install",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/admin",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/admin/:path*",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/track",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/privacy",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/contact",
+          "destination": "/index.html"
+        }
+      ]
     },
-    "api/[...path].js": {
-      "maxDuration": 30,
-      "memory": 1024
+    "api": {
+      "root": "server",
+      "framework": "express",
+      "installCommand": "npm install"
     }
   },
   "rewrites": [
     {
-      "source": "/admin",
-      "destination": "/index.html"
+      "source": "/api",
+      "destination": {
+        "service": "api"
+      }
     },
     {
-      "source": "/admin/:path*",
-      "destination": "/index.html"
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
     },
     {
-      "source": "/track",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "destination": {
+        "service": "storefront"
+      }
     }
   ],
   "headers": [

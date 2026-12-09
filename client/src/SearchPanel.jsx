@@ -131,7 +131,7 @@ export default function SearchPanel() {
               </p>
               <a
                 className="button button-dark button-small"
-                href={waLink(store.whatsapp, `Hello Siham Textiles and Textiles, I am looking for ${query || 'a new dirac'}.`)}
+                href={waLink(store.whatsapp, `Hello Siham Textiles, I am looking for ${query || 'a new dirac'}.`)}
                 target="_blank"
                 rel="noreferrer"
               >

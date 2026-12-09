@@ -7,7 +7,7 @@ export default function ProductPlaceholder({ product, index = 0, large = false }
       className={`product-placeholder tone-${tone}${large ? ' is-large' : ''}`}
       aria-hidden="true"
     >
-      <span className="placeholder-caption">Siham Textiles and Textiles</span>
+      <span className="placeholder-caption">Siham Textiles</span>
     </div>
   )
 }

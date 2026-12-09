@@ -227,7 +227,7 @@ export default function CartDrawer() {
                 </button>
                 <a
                   className="text-link"
-                  href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I would like help choosing a piece.')}
+                  href={waLink(store.whatsapp, 'Hello Siham Textiles, I would like help choosing a piece.')}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -401,7 +401,7 @@ export default function CartDrawer() {
                   </button>
                   <a
                     className="drawer-help"
-                    href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I need help with my order.')}
+                    href={waLink(store.whatsapp, 'Hello Siham Textiles, I need help with my order.')}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -676,7 +676,7 @@ export default function CartDrawer() {
                 className="button button-dark button-full"
                 href={waLink(
                   store.whatsapp,
-                  `Hello Siham Textiles and Textiles, I placed order ${success.orderNumber}. I would like to confirm it.`,
+                  `Hello Siham Textiles, I placed order ${success.orderNumber}. I would like to confirm it.`,
                 )}
                 target="_blank"
                 rel="noreferrer"

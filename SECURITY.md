@@ -1,6 +1,6 @@
 # Security and privacy notes
 
-This document records the security and privacy controls in Siham Textiles and Textiles, and the items that do not apply to this shop.
+This document records the security and privacy controls in Siham Textiles, and the items that do not apply to this shop.
 
 ## Run the checks
 

@@ -28,7 +28,7 @@ export default function Privacy() {
   return (
     <div className="legal-page">
       <header className="legal-top">
-        <a className="wordmark" href="/" aria-label="Siham Textiles and Textiles home">
+        <a className="wordmark" href="/" aria-label="Siham Textiles home">
           <span className="wordmark-name">Siham</span>
           <span className="wordmark-k">
             Textiles<span className="wordmark-dot">.</span>
@@ -48,14 +48,14 @@ export default function Privacy() {
         <p className="legal-updated">Last updated: 7 December 2026</p>
 
         <p className="legal-lede">
-          This policy explains what Siham Textiles and Textiles collects when you use this
+          This policy explains what Siham Textiles collects when you use this
           website, why we collect it, who we share it with, and the choices you have.
         </p>
 
         <section>
           <h2>Who we are</h2>
           <p>
-            Siham Textiles and Textiles is a house for dirac and abaya sets. We are
+            Siham Textiles is a house for dirac and abaya sets. We are
             responsible for the personal data described on this page. You can
             reach us at <a href={`mailto:${store.email}`}>{store.email}</a> or{' '}
             <a href={phoneHref(store.phone)}>{store.phone}</a>.
@@ -264,7 +264,7 @@ export default function Privacy() {
       </main>
 
       <footer className="legal-foot">
-        <span>© {new Date().getFullYear()} Siham Textiles and Textiles.</span>
+        <span>© {new Date().getFullYear()} Siham Textiles.</span>
         <a href="/">Storefront</a>
       </footer>
     </div>

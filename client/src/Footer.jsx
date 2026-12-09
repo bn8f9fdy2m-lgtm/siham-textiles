@@ -26,7 +26,7 @@ export default function Footer() {
     <footer id="contact" className="ae-foot">
       <div className="ae-foot-inner">
         <Reveal className="ae-foot-block ae-foot-brand">
-          <a className="ae-foot-logo" href="/" aria-label="Siham Textiles and Textiles home">
+          <a className="ae-foot-logo" href="/" aria-label="Siham Textiles home">
             Siham Textiles<span className="ae-logo-dot">.</span>
           </a>
           <p>
@@ -133,7 +133,7 @@ export default function Footer() {
             className="button button-dark button-small ae-foot-wa"
             href={waLink(
               store.whatsapp,
-              'Hello Siham Textiles and Textiles, I have a question about the collection.',
+              'Hello Siham Textiles, I have a question about the collection.',
             )}
             target="_blank"
             rel="noreferrer"
@@ -149,7 +149,7 @@ export default function Footer() {
 
       <div className="ae-foot-bottom">
         <p>
-          Copyright {new Date().getFullYear()} <strong>Siham Textiles and Textiles</strong>. All rights
+          Copyright {new Date().getFullYear()} <strong>Siham Textiles</strong>. All rights
           reserved.
         </p>
       </div>

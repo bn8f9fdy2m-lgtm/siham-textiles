@@ -3,7 +3,7 @@ import { generateSecret, otpauthUrl } from './totp.js'
 const secret = generateSecret()
 
 console.log('')
-console.log('Siham Textiles and Textiles: studio two-step login')
+console.log('Siham Textiles: studio two-step login')
 console.log('')
 console.log('1. Add this line to server/.env:')
 console.log('')
@@ -13,7 +13,7 @@ console.log('2. Add the account to your authenticator app with this link:')
 console.log('')
 console.log(`   ${otpauthUrl({
   secret,
-  issuer: 'Siham Textiles and Textiles',
+  issuer: 'Siham Textiles',
   account: 'studio',
 })}`)
 console.log('')

@@ -11,7 +11,7 @@ const ShopContext = createContext(null)
 
 const DEFAULT_CONFIG = {
   store: {
-    name: 'Siham Textiles and Textiles',
+    name: 'Siham Textiles',
     phone: '+251-928414394',
     whatsapp: '251928414394',
     email: 'hello@sihamtextiles.com',
