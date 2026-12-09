@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+
 Disallow: /admin
+Disallow: /admin/
 Disallow: /api/
+Disallow: /track
+
+Sitemap: https://sihamtextiles.vercel.app/sitemap.xml
