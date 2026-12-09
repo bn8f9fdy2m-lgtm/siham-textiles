@@ -131,8 +131,8 @@ export default function ProductModal() {
             href={waLink(
               store.whatsapp,
               product.soldOut
-                ? `Hello Siham Driac and Textiles, I am interested in ${product.name}. Is it available again?`
-                : `Hello Siham Driac and Textiles, I would like help with ${product.name}.`,
+                ? `Hello Siham Textiles and Textiles, I am interested in ${product.name}. Is it available again?`
+                : `Hello Siham Textiles and Textiles, I would like help with ${product.name}.`,
             )}
             target="_blank"
             rel="noreferrer"

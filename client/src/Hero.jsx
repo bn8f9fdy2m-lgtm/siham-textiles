@@ -12,7 +12,7 @@ export default function Hero() {
             <span className="atelier-swatch-weave" />
           </div>
           <figcaption className="atelier-swatch-caption">
-            <span>Siham Driac</span>
+            <span>Siham Textiles</span>
             <span>Hand finished</span>
           </figcaption>
         </figure>

@@ -1,6 +1,6 @@
-# Siham Driac and Textiles
+# siham textiles and Textiles
 
-A complete dirac and abaya atelier storefront and private order studio for Siham Driac and Textiles, built around a warm editorial direction: blush and cream, a serif wordmark, generous white space, coral accents, and a two-column product grid on mobile.
+A complete dirac and abaya atelier storefront and private order studio for siham textiles and Textiles, built around a warm editorial direction: blush and cream, a serif wordmark, generous white space, coral accents, and a two-column product grid on mobile.
 
 - **Storefront:** collection filters, quick-add, product detail, search, WhatsApp contact, bag drawer, delivery checkout, and order confirmation.
 - **Studio:** password-protected admin at `/admin` for product names, photographs, prices, stock, visibility, and order status.
@@ -30,7 +30,7 @@ The backend connects to Supabase over HTTPS. No database driver or client-side S
 
 ### Quick start on this Mac
 
-In Finder, open the `siham-driac-and-textiles` folder and double-click **Start Siham.command**. A Terminal window opens, the site starts, and your browser opens at `http://localhost:5173`.
+In Finder, open the `siham textiles-and-textiles` folder and double-click **Start Siham.command**. A Terminal window opens, the site starts, and your browser opens at `http://localhost:5173`.
 
 - Keep the Terminal window open while you use the site.
 - Press `Control+C` in that window to stop the site.
@@ -48,7 +48,7 @@ If macOS warns that the file cannot be opened, right-click it, choose **Open**, 
 ### First run
 
 ```bash
-cd siham-driac-and-textiles
+cd siham textiles-and-textiles
 npm run setup
 cp server/.env.example server/.env
 ```
@@ -151,7 +151,7 @@ All variables live in `server/.env`. See `server/.env.example`.
 | `DELIVERY_FEE_CENTS` | `0` | Santim; `0` = complimentary |
 | `STORE_PHONE` | `+251-928414394` | Shown in menu and footer |
 | `STORE_WHATSAPP` | `251928414394` | Digits only, no `+` |
-| `STORE_EMAIL` | `hello@sihamdriac.com` | Shown in footer |
+| `STORE_EMAIL` | `hello@sihamtextiles.com` | Shown in footer |
 | `STORE_CITY` | `Addis Ababa` | Shown in footer |
 | `TRUST_PROXY` | `0` | Set `1` behind the supplied Nginx config |
 | `BACKUP_DIR` | `backups` | Used by `npm run backup` |
@@ -260,7 +260,7 @@ If you expose this shop publicly, change every placeholder contact detail, use a
 ## Project structure
 
 ```
-siham-driac-and-textiles/
+siham textiles-and-textiles/
 ├── client/
 │   ├── public/                 favicon and robots.txt
 │   ├── src/

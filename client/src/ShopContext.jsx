@@ -11,10 +11,10 @@ const ShopContext = createContext(null)
 
 const DEFAULT_CONFIG = {
   store: {
-    name: 'Siham Driac and Textiles',
+    name: 'Siham Textiles and Textiles',
     phone: '+251-928414394',
     whatsapp: '251928414394',
-    email: 'hello@sihamdriac.com',
+    email: 'hello@sihamtextiles.com',
     city: 'Addis Ababa',
   },
   currency: 'ETB',

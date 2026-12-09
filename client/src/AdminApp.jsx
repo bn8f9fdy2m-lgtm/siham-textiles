@@ -332,7 +332,7 @@ export default function AdminApp() {
       <div className="login-page">
         <div className="login-shell">
           <aside className="login-aside" aria-hidden="true">
-            <span className="login-aside-brand">Siham Driac and Textiles</span>
+            <span className="login-aside-brand">Siham Textiles and Textiles</span>
             <div className="login-aside-body">
               <p className="login-aside-kicker">Studio</p>
               <h2>Pieces, orders and photographs, in one quiet place.</h2>
@@ -347,7 +347,7 @@ export default function AdminApp() {
             <a className="wordmark login-wordmark" href="/">
               <span className="wordmark-name">Siham</span>
               <span className="wordmark-k">
-                Driac<span className="wordmark-dot">.</span>
+                Textiles<span className="wordmark-dot">.</span>
               </span>
             </a>
             <span className="eyebrow">Studio access</span>
@@ -421,10 +421,10 @@ export default function AdminApp() {
     <div className="studio">
       <header className="studio-topbar">
         <div className="studio-topbar-left">
-          <a className="wordmark wordmark-studio" href="/" aria-label="Siham Driac and Textiles storefront">
+          <a className="wordmark wordmark-studio" href="/" aria-label="Siham Textiles and Textiles storefront">
             <span className="wordmark-name">Siham</span>
             <span className="wordmark-k">
-              Driac<span className="wordmark-dot">.</span>
+              Textiles<span className="wordmark-dot">.</span>
             </span>
           </a>
           <span className="studio-pill">Studio</span>
@@ -699,7 +699,7 @@ export default function AdminApp() {
                             className="button button-outline button-small"
                             href={waLink(
                               order.phone.replace('+', ''),
-                              `Hello ${order.customerName}, this is Siham Driac and Textiles about order ${order.orderNumber}.`,
+                              `Hello ${order.customerName}, this is Siham Textiles and Textiles about order ${order.orderNumber}.`,
                             )}
                             target="_blank"
                             rel="noreferrer"

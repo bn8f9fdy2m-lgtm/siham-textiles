@@ -4,7 +4,7 @@ import ThemeToggle from './ThemeToggle.jsx'
 import { phoneHref, waLink } from './utils.js'
 
 const FALLBACK_STORE = {
-  email: 'hello@sihamdriac.com',
+  email: 'hello@sihamtextiles.com',
   phone: '+251-928414394',
   whatsapp: '251928414394',
 }
@@ -13,7 +13,7 @@ export default function Contact() {
   const [store, setStore] = useState(FALLBACK_STORE)
 
   useEffect(() => {
-    document.title = 'Contact | Siham Driac.'
+    document.title = 'Contact | Siham Textiles.'
     let active = true
     fetch('/api/config')
       .then((response) => (response.ok ? response.json() : null))
@@ -29,10 +29,10 @@ export default function Contact() {
   return (
     <div className="legal-page contact-page">
       <header className="legal-top">
-        <a className="wordmark" href="/" aria-label="Siham Driac and Textiles home">
+        <a className="wordmark" href="/" aria-label="Siham Textiles and Textiles home">
           <span className="wordmark-name">Siham</span>
           <span className="wordmark-k">
-            Driac<span className="wordmark-dot">.</span>
+            Textiles<span className="wordmark-dot">.</span>
           </span>
         </a>
         <div className="track-top-actions">
@@ -51,7 +51,7 @@ export default function Contact() {
         <div className="contact-options">
           <a
             className="contact-option"
-            href={waLink(store.whatsapp, 'Hello Siham Driac and Textiles, I have a question.')}
+            href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I have a question.')}
             target="_blank"
             rel="noreferrer"
           >

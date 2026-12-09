@@ -49,10 +49,10 @@ export default function Intro() {
 
       <div className="intro-center">
         <span className="intro-mark">
-          Siham Driac<span className="intro-dot">.</span>
+          Siham Textiles<span className="intro-dot">.</span>
         </span>
         <span className="intro-rule" />
-        <span className="intro-tag">Driac &amp; Abaya Atelier</span>
+        <span className="intro-tag">Textiles &amp; Abaya Atelier</span>
       </div>
     </div>
   )

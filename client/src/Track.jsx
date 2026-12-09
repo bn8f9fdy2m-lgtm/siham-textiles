@@ -5,7 +5,7 @@ import ThemeToggle from './ThemeToggle.jsx'
 import { formatDate, formatDateTime, money, phoneHref, waLink } from './utils.js'
 
 const FALLBACK_STORE = {
-  email: 'hello@sihamdriac.com',
+  email: 'hello@sihamtextiles.com',
   phone: '+251-928414394',
   whatsapp: '251928414394',
 }
@@ -40,7 +40,7 @@ export default function Track() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    document.title = 'Track your order | Siham Driac.'
+    document.title = 'Track your order | Siham Textiles.'
     let active = true
     fetch('/api/config')
       .then((response) => (response.ok ? response.json() : null))
@@ -80,10 +80,10 @@ export default function Track() {
   return (
     <div className="legal-page track-page">
       <header className="legal-top">
-        <a className="wordmark" href="/" aria-label="Siham Driac and Textiles home">
+        <a className="wordmark" href="/" aria-label="Siham Textiles and Textiles home">
           <span className="wordmark-name">Siham</span>
           <span className="wordmark-k">
-            Driac<span className="wordmark-dot">.</span>
+            Textiles<span className="wordmark-dot">.</span>
           </span>
         </a>
         <div className="track-top-actions">
@@ -152,7 +152,7 @@ export default function Track() {
             <p className="track-help">
               Cannot find it?{' '}
               <a
-                href={waLink(store.whatsapp, 'Hello Siham Driac and Textiles, I need help tracking my order.')}
+                href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I need help tracking my order.')}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -238,7 +238,7 @@ export default function Track() {
                   className="button button-outline button-full"
                   href={waLink(
                     store.whatsapp,
-                    `Hello Siham Driac and Textiles, I would like an update on order ${order.orderNumber}.`,
+                    `Hello Siham Textiles and Textiles, I would like an update on order ${order.orderNumber}.`,
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -276,7 +276,7 @@ export default function Track() {
       </main>
 
       <footer className="legal-foot">
-        <span>Copyright 2026 Siham Driac and Textiles. All rights reserved.</span>
+        <span>Copyright 2026 Siham Textiles and Textiles. All rights reserved.</span>
         <a href="/privacy">Privacy</a>
       </footer>
     </div>

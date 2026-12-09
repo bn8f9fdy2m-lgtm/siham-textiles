@@ -26,8 +26,8 @@ export default function Footer() {
     <footer id="contact" className="ae-foot">
       <div className="ae-foot-inner">
         <Reveal className="ae-foot-block ae-foot-brand">
-          <a className="ae-foot-logo" href="/" aria-label="Siham Driac and Textiles home">
-            Siham Driac<span className="ae-logo-dot">.</span>
+          <a className="ae-foot-logo" href="/" aria-label="Siham Textiles and Textiles home">
+            Siham Textiles<span className="ae-logo-dot">.</span>
           </a>
           <p>
             Hand finished dirac and abaya sets, made in small numbers with care in every detail.
@@ -133,7 +133,7 @@ export default function Footer() {
             className="button button-dark button-small ae-foot-wa"
             href={waLink(
               store.whatsapp,
-              'Hello Siham Driac and Textiles, I have a question about the collection.',
+              'Hello Siham Textiles and Textiles, I have a question about the collection.',
             )}
             target="_blank"
             rel="noreferrer"
@@ -149,7 +149,7 @@ export default function Footer() {
 
       <div className="ae-foot-bottom">
         <p>
-          Copyright {new Date().getFullYear()} <strong>Siham Driac and Textiles</strong>. All rights
+          Copyright {new Date().getFullYear()} <strong>Siham Textiles and Textiles</strong>. All rights
           reserved.
         </p>
       </div>

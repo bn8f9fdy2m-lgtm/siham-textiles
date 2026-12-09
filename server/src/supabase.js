@@ -1,12 +1,14 @@
 import { ApiError } from './lib.js'
+import { fallbackProducts } from './catalog-fallback.js'
 import {
   SUPABASE_URL as url,
   SUPABASE_SERVICE_ROLE_KEY as key,
   SUPABASE_STORAGE_BUCKET as bucket,
   SUPABASE_LOCAL,
+  SUPABASE_FALLBACK,
 } from './config.js'
 
-if (!SUPABASE_LOCAL && (!url || !key)) {
+if (!SUPABASE_LOCAL && !SUPABASE_FALLBACK && (!url || !key)) {
   throw new Error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in server/.env.')
 }
 
@@ -78,11 +80,45 @@ const remoteSupabase = {
   },
 }
 
+// Used on Vercel when Supabase has not been connected yet. Reads stay useful
+// (the storefront shows the seed catalogue) while writes fail with a clear,
+// non-technical message instead of crashing the function.
+const fallbackSupabase = {
+  async select(table) {
+    if (table === 'products') return fallbackProducts.filter((row) => row.active)
+    return []
+  },
+  async insert() {
+    throw new ApiError(503, 'The shop is not connected to a database yet.')
+  },
+  async upsert() {
+    throw new ApiError(503, 'The shop is not connected to a database yet.')
+  },
+  async update() {
+    throw new ApiError(503, 'The shop is not connected to a database yet.')
+  },
+  async rpc() {
+    throw new ApiError(503, 'The shop is not connected to a database yet.')
+  },
+  async uploadImage() {
+    throw new ApiError(503, 'Image uploads are unavailable until the shop is connected.')
+  },
+  async deleteImage() {
+    throw new ApiError(503, 'Image uploads are unavailable until the shop is connected.')
+  },
+  async health() {
+    return true
+  },
+}
+
 let adapter = remoteSupabase
 if (SUPABASE_LOCAL) {
   const { createLocalSupabase } = await import('./supabase-local.js')
   adapter = createLocalSupabase(url)
   console.log('[supabase] No project configured, using the local SQLite store for development.')
+} else if (SUPABASE_FALLBACK) {
+  adapter = fallbackSupabase
+  console.log('[supabase] No project configured, serving the read-only seed catalogue.')
 }
 
 export const supabase = adapter

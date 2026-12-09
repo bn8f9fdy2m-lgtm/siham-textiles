@@ -27,19 +27,24 @@ export const UPLOAD_DIR = path.resolve(SERVER_ROOT, process.env.UPLOAD_DIR || 'u
 export const CLIENT_DIST = path.resolve(PROJECT_ROOT, 'client', 'dist')
 export const DB_PATH = path.join(DATA_DIR, 'siham.db')
 
-fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 })
-fs.mkdirSync(UPLOAD_DIR, { recursive: true, mode: 0o750 })
+// Serverless platforms (Vercel) mount the project read-only. Only create the
+// local data/upload folders when we are actually running on a writable host.
+const SERVERLESS = Boolean(process.env.VERCEL || process.env.VERCEL_ENV)
+if (!SERVERLESS) {
+  fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 })
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true, mode: 0o750 })
 
-// Keep local secret files private even if they were created with a wider mode.
-try {
-  fs.chmodSync(path.join(SERVER_ROOT, '.env'), 0o600)
-} catch {
-  // The file may not exist yet.
-}
-try {
-  fs.chmodSync(UPLOAD_DIR, 0o750)
-} catch {
-  // Best effort on platforms without POSIX permissions.
+  // Keep local secret files private even if they were created with a wider mode.
+  try {
+    fs.chmodSync(path.join(SERVER_ROOT, '.env'), 0o600)
+  } catch {
+    // The file may not exist yet.
+  }
+  try {
+    fs.chmodSync(UPLOAD_DIR, 0o750)
+  } catch {
+    // Best effort on platforms without POSIX permissions.
+  }
 }
 
 export const ADMIN_PASSWORD = (process.env.ADMIN_PASSWORD || '').trim()
@@ -51,12 +56,16 @@ export const ADMIN_SESSION_HOURS = Number(process.env.ADMIN_SESSION_HOURS || 12)
 export const DELIVERY_FEE_CENTS = Number(process.env.DELIVERY_FEE_CENTS || 0)
 export const STORE_PHONE = process.env.STORE_PHONE || '+251-928414394'
 export const STORE_WHATSAPP = process.env.STORE_WHATSAPP || '251928414394'
-export const STORE_EMAIL = process.env.STORE_EMAIL || 'hello@sihamdriac.com'
+export const STORE_EMAIL = process.env.STORE_EMAIL || 'hello@sihamtextiles.com'
 export const STORE_CITY = process.env.STORE_CITY || 'Addis Ababa'
 const supabaseUrlRaw = (process.env.SUPABASE_URL || '').trim().replace(/\/$/, '')
 const supabaseKeyRaw = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim()
-// Local development can run without a Supabase project. Production cannot.
-export const SUPABASE_LOCAL = !IS_PROD && (!supabaseUrlRaw || !supabaseKeyRaw)
+export const SUPABASE_CONFIGURED = Boolean(supabaseUrlRaw && supabaseKeyRaw)
+// Local development can run without a Supabase project. Production cannot,
+// except on Vercel where we serve a small read-only catalogue until the
+// Supabase environment variables are added.
+export const SUPABASE_LOCAL = !IS_PROD && !SUPABASE_CONFIGURED
+export const SUPABASE_FALLBACK = IS_PROD && !SUPABASE_CONFIGURED
 export const SUPABASE_URL = SUPABASE_LOCAL ? `http://127.0.0.1:${PORT}` : supabaseUrlRaw
 export const SUPABASE_SERVICE_ROLE_KEY = supabaseKeyRaw
 export const SUPABASE_STORAGE_BUCKET = process.env.SUPABASE_STORAGE_BUCKET || 'product-images'
@@ -114,6 +123,8 @@ export const config = {
   STORE_EMAIL,
   STORE_CITY,
   SUPABASE_LOCAL,
+  SUPABASE_FALLBACK,
+  SUPABASE_CONFIGURED,
   SUPABASE_URL,
   SUPABASE_SERVICE_ROLE_KEY,
   SUPABASE_STORAGE_BUCKET,

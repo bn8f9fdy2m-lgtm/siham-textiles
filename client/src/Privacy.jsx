@@ -4,7 +4,7 @@ import ThemeToggle from './ThemeToggle.jsx'
 import { phoneHref, waLink } from './utils.js'
 
 const FALLBACK_STORE = {
-  email: 'hello@sihamdriac.com',
+  email: 'hello@sihamtextiles.com',
   phone: '+251-928414394',
   whatsapp: '251928414394',
 }
@@ -28,10 +28,10 @@ export default function Privacy() {
   return (
     <div className="legal-page">
       <header className="legal-top">
-        <a className="wordmark" href="/" aria-label="Siham Driac and Textiles home">
+        <a className="wordmark" href="/" aria-label="Siham Textiles and Textiles home">
           <span className="wordmark-name">Siham</span>
           <span className="wordmark-k">
-            Driac<span className="wordmark-dot">.</span>
+            Textiles<span className="wordmark-dot">.</span>
           </span>
         </a>
         <div className="track-top-actions">
@@ -48,14 +48,14 @@ export default function Privacy() {
         <p className="legal-updated">Last updated: 7 December 2026</p>
 
         <p className="legal-lede">
-          This policy explains what Siham Driac and Textiles collects when you use this
+          This policy explains what Siham Textiles and Textiles collects when you use this
           website, why we collect it, who we share it with, and the choices you have.
         </p>
 
         <section>
           <h2>Who we are</h2>
           <p>
-            Siham Driac and Textiles is a house for dirac and abaya sets. We are
+            Siham Textiles and Textiles is a house for dirac and abaya sets. We are
             responsible for the personal data described on this page. You can
             reach us at <a href={`mailto:${store.email}`}>{store.email}</a> or{' '}
             <a href={phoneHref(store.phone)}>{store.phone}</a>.
@@ -264,7 +264,7 @@ export default function Privacy() {
       </main>
 
       <footer className="legal-foot">
-        <span>© {new Date().getFullYear()} Siham Driac and Textiles.</span>
+        <span>© {new Date().getFullYear()} Siham Textiles and Textiles.</span>
         <a href="/">Storefront</a>
       </footer>
     </div>

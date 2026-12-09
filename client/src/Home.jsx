@@ -242,7 +242,7 @@ export default function Home() {
           {filter === 'all' ? (
             <a
               className="btn btn-line"
-              href={waLink(store.whatsapp, 'Hello Siham Driac and Textiles, I would like help choosing a piece.')}
+              href={waLink(store.whatsapp, 'Hello Siham Textiles and Textiles, I would like help choosing a piece.')}
               target="_blank"
               rel="noreferrer"
             >

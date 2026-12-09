@@ -69,8 +69,8 @@ export default function Header() {
   return (
     <>
       <header className={`ae-head${scrolled ? ' is-scrolled' : ''}`}>
-        <a className="ae-logo" href="/" aria-label="Siham Driac and Textiles home">
-          Siham Driac<span className="ae-logo-dot">.</span>
+        <a className="ae-logo" href="/" aria-label="Siham Textiles and Textiles home">
+          Siham Textiles<span className="ae-logo-dot">.</span>
         </a>
         <button
           type="button"
@@ -84,9 +84,9 @@ export default function Header() {
       </header>
 
       <aside className={`ae-rail${scrolled ? ' is-scrolled' : ''}`} aria-label="Store tools">
-        <a className="ae-rail-mark" href="/" aria-label="Siham Driac and Textiles home">
+        <a className="ae-rail-mark" href="/" aria-label="Siham Textiles and Textiles home">
           <span className="ae-rail-initial">S</span>
-          <span className="ae-rail-name">Siham Driac</span>
+          <span className="ae-rail-name">Siham Textiles</span>
           <span className="ae-logo-dot">.</span>
         </a>
 
@@ -159,8 +159,8 @@ export default function Header() {
         inert={!menuOpen}
       >
         <div className="ae-drawer-head">
-          <a className="ae-logo" href="/" aria-label="Siham Driac and Textiles home">
-            Siham Driac<span className="ae-logo-dot">.</span>
+          <a className="ae-logo" href="/" aria-label="Siham Textiles and Textiles home">
+            Siham Textiles<span className="ae-logo-dot">.</span>
           </a>
           <button
             type="button"
@@ -210,7 +210,7 @@ export default function Header() {
             className="button button-dark button-small"
             href={waLink(
               store.whatsapp,
-              'Hello Siham Driac and Textiles, I would like some help choosing a dirac.',
+              'Hello Siham Textiles and Textiles, I would like some help choosing a dirac.',
             )}
             target="_blank"
             rel="noreferrer"

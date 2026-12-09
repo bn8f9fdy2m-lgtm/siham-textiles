@@ -1,5 +1,5 @@
 [Unit]
-Description=Siham Driac and Textiles storefront and order studio
+Description=Siham Textiles and Textiles storefront and order studio
 Documentation=file:///var/www/siham/README.md
 After=network-online.target
 Wants=network-online.target

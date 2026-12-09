@@ -1,6 +1,6 @@
-# Deploying Siham Driac and Textiles
+# Deploying Siham Textiles and Textiles
 
-This guide targets **Ubuntu 24.04**, **Node.js 24**, **Nginx**, **systemd**, **Let's Encrypt**, and **Cloudflare** in front of the origin. Replace `sihamdriac.com`, `www.sihamdriac.com`, and `SERVER_IP` with your own values.
+This guide targets **Ubuntu 24.04**, **Node.js 24**, **Nginx**, **systemd**, **Let's Encrypt**, and **Cloudflare** in front of the origin. Replace `sihamtextiles.com`, `www.sihamtextiles.com`, and `SERVER_IP` with your own values.
 
 The app listens only on `127.0.0.1:4000`. Nginx terminates TLS and is the only public HTTP entry point.
 
@@ -8,7 +8,7 @@ The app listens only on `127.0.0.1:4000`. Nginx terminates TLS and is the only p
 
 ## 1. Before you start
 
-1. Point `sihamdriac.com` and `www.sihamdriac.com` at the server (an `A` record for IPv4 and `AAAA` for IPv6).
+1. Point `sihamtextiles.com` and `www.sihamtextiles.com` at the server (an `A` record for IPv4 and `AAAA` for IPv6).
 2. During certificate issuance, set the Cloudflare records to **DNS only** (grey cloud). Re-enable the proxy afterwards.
 3. Open only SSH, HTTP, and HTTPS in the server firewall.
 4. Keep a second terminal open while changing SSH or firewall settings.
@@ -163,13 +163,13 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Confirm `http://sihamdriac.com` loads before requesting a certificate.
+Confirm `http://sihamtextiles.com` loads before requesting a certificate.
 
 ### 7b. Issue the certificate
 
 ```bash
 sudo certbot certonly --webroot -w /var/www/certbot \
-  -d sihamdriac.com -d www.sihamdriac.com \
+  -d sihamtextiles.com -d www.sihamtextiles.com \
   --email you@your-domain.com --agree-tos --no-eff-email \
   --deploy-hook "systemctl reload nginx"
 ```
@@ -192,8 +192,8 @@ Without Cloudflare, leave that line commented out.
 Verify:
 
 ```bash
-curl -sI https://sihamdriac.com | grep -i strict-transport
-curl -s https://sihamdriac.com/api/health
+curl -sI https://sihamtextiles.com | grep -i strict-transport
+curl -s https://sihamtextiles.com/api/health
 sudo certbot renew --dry-run
 ```
 
@@ -298,7 +298,7 @@ sudo -u siham npm --prefix /var/www/siham/client run build
 
 # 4. Restart
 sudo systemctl restart siham
-curl -s https://sihamdriac.com/api/health
+curl -s https://sihamtextiles.com/api/health
 ```
 
 Schema changes are additive (`CREATE TABLE IF NOT EXISTS` / new migrations should be added carefully). Always take a backup before changing the database.

@@ -14,12 +14,23 @@ import { productsRouter } from './routes/products.js'
 import { ordersRouter } from './routes/orders.js'
 import { adminRouter } from './routes/admin.js'
 
-if (config.IS_PROD && !fs.existsSync(path.join(config.CLIENT_DIST, 'index.html'))) {
+const SERVERLESS = Boolean(process.env.VERCEL || process.env.VERCEL_ENV)
+
+if (config.IS_PROD && !SERVERLESS && !fs.existsSync(path.join(config.CLIENT_DIST, 'index.html'))) {
   console.error(
     `[startup] Client build not found at ${config.CLIENT_DIST}. Run "npm run build" before starting in production.`,
   )
   process.exit(1)
 }
+
+// Supabase image URLs are allowed through the CSP when a project is attached.
+const supabaseOrigin = (() => {
+  try {
+    return config.SUPABASE_URL ? new URL(config.SUPABASE_URL).origin : null
+  } catch {
+    return null
+  }
+})()
 
 const app = express()
 app.disable('x-powered-by')
@@ -40,7 +51,7 @@ app.use(
         scriptSrc: ["'self'"],
         scriptSrcAttr: ["'none'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", 'data:', 'blob:', new URL(config.SUPABASE_URL).origin],
+        imgSrc: ["'self'", 'data:', 'blob:', ...(supabaseOrigin ? [supabaseOrigin] : [])],
         fontSrc: ["'self'"],
         connectSrc: ["'self'"],
         objectSrc: ["'none'"],
@@ -89,7 +100,7 @@ app.get('/api/config', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300')
   res.json({
     store: {
-      name: 'Siham Driac and Textiles',
+      name: 'Siham Textiles and Textiles',
       phone: config.STORE_PHONE,
       whatsapp: config.STORE_WHATSAPP,
       email: config.STORE_EMAIL,
@@ -127,7 +138,7 @@ if (config.SUPABASE_LOCAL) {
   app.use('/uploads', (req, res) => res.status(404).end())
 }
 
-if (config.IS_PROD) {
+if (config.IS_PROD && !SERVERLESS) {
   app.use(
     express.static(config.CLIENT_DIST, {
       index: false,
@@ -150,7 +161,7 @@ if (config.IS_PROD) {
 } else {
   app.get('/', (req, res) => {
     res.type('text/plain').send(
-      'Siham Driac and Textiles API is running.\n\nStorefront: http://localhost:5173\nStudio:     http://localhost:5173/admin\n',
+      'Siham Textiles and Textiles API is running.\n\nStorefront: http://localhost:5173\nStudio:     http://localhost:5173/admin\n',
     )
   })
 }
@@ -201,28 +212,35 @@ app.use((err, req, res, next) => {
   })
 })
 
-const server = app.listen(config.PORT, '127.0.0.1', () => {
-  console.log(`\n  Siham Driac and Textiles API · ${config.NODE_ENV}`)
-  console.log(`  Listening on http://127.0.0.1:${config.PORT}`)
-  if (!config.IS_PROD) {
-    console.log('  Storefront  http://localhost:5173')
-    console.log('  Studio      http://localhost:5173/admin\n')
+// Vercel imports the app as a serverless handler; a traditional host runs the
+// listener below.
+export { app }
+export default app
+
+if (!SERVERLESS) {
+  const server = app.listen(config.PORT, '127.0.0.1', () => {
+    console.log(`\n  Siham Textiles and Textiles API · ${config.NODE_ENV}`)
+    console.log(`  Listening on http://127.0.0.1:${config.PORT}`)
+    if (!config.IS_PROD) {
+      console.log('  Storefront  http://localhost:5173')
+      console.log('  Studio      http://localhost:5173/admin\n')
+    }
+  })
+
+  server.keepAliveTimeout = 65_000
+  server.headersTimeout = 66_000
+  server.requestTimeout = 60_000
+
+  let shuttingDown = false
+  function shutdown(signal) {
+    if (shuttingDown) return
+    shuttingDown = true
+    console.log(`\n[shutdown] ${signal} received, closing cleanly…`)
+    server.closeIdleConnections?.()
+    server.close(() => process.exit(0))
+    setTimeout(() => process.exit(1), 10_000).unref()
   }
-})
 
-server.keepAliveTimeout = 65_000
-server.headersTimeout = 66_000
-server.requestTimeout = 60_000
-
-let shuttingDown = false
-function shutdown(signal) {
-  if (shuttingDown) return
-  shuttingDown = true
-  console.log(`\n[shutdown] ${signal} received, closing cleanly…`)
-  server.closeIdleConnections?.()
-  server.close(() => process.exit(0))
-  setTimeout(() => process.exit(1), 10_000).unref()
+  process.on('SIGINT', () => shutdown('SIGINT'))
+  process.on('SIGTERM', () => shutdown('SIGTERM'))
 }
-
-process.on('SIGINT', () => shutdown('SIGINT'))
-process.on('SIGTERM', () => shutdown('SIGTERM'))

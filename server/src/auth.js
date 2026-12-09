@@ -10,7 +10,7 @@ import {
 import { ApiError } from './lib.js'
 
 export const ADMIN_COOKIE = 'siham_admin'
-const ISSUER = 'siham-driac'
+const ISSUER = 'siham textiles'
 
 // Prefer a bcrypt hash from the environment. If only a plaintext password is
 // configured, hash it once at boot. Comparing against a hash keeps login checks
@@ -26,7 +26,7 @@ export async function verifyAdminPassword(candidate) {
 export function signAdminToken() {
   return jwt.sign({ role: 'admin' }, JWT_SECRET, {
     issuer: ISSUER,
-    audience: 'siham-driac-admin',
+    audience: 'siham textiles-admin',
     expiresIn: `${ADMIN_SESSION_HOURS}h`,
   })
 }
@@ -57,7 +57,7 @@ export function requireAdmin(req, res, next) {
   try {
     req.admin = jwt.verify(token, JWT_SECRET, {
       issuer: ISSUER,
-      audience: 'siham-driac-admin',
+      audience: 'siham textiles-admin',
     })
     return next()
   } catch {

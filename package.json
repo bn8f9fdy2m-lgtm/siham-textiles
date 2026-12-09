@@ -1,9 +1,9 @@
 {
-  "name": "siham-driac-and-textiles",
+  "name": "siham textiles-and-textiles",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Siham Driac and Textiles | dirac & abaya atelier storefront and order studio",
+  "description": "siham textiles and Textiles | dirac & abaya atelier storefront and order studio",
   "scripts": {
     "setup": "npm --prefix server install && npm --prefix client install",
     "dev": "bash scripts/dev.sh",
