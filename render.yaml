@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sihamdriac-api
+    name: siham-textiles-api
     env: node
     rootDir: server
     buildCommand: npm install
