@@ -7,6 +7,7 @@ export class ApiError extends Error {
   }
 }
 
+const API_BASE = import.meta.env.VITE_API_BASE || ''
 async function request(path, { method = 'GET', body, headers, signal } = {}) {
   const options = {
     method,
@@ -24,7 +25,7 @@ async function request(path, { method = 'GET', body, headers, signal } = {}) {
 
   let response
   try {
-    response = await fetch(path, options)
+    response = await fetch(API_BASE + path, options)
   } catch (error) {
     if (error.name === 'AbortError') throw error
     throw new ApiError('Could not reach the house. Please check your connection.', 0)
