@@ -185,6 +185,38 @@ The old SQLite files under `server/data/` are kept only as the source for the on
 
 ---
 
+## Vercel
+
+The repository deploys as one Vercel project using [Services](https://vercel.com/docs/services):
+
+- `client/` — Vite storefront at `/`
+- `server/` — Express API at `/api/*`
+
+The project is linked to this Git repository, so pushing to `main` deploys automatically. Add these variables under **Project → Settings → Environment Variables** (Production):
+
+```dotenv
+ADMIN_PASSWORD_HASH   # preferred, or ADMIN_PASSWORD
+JWT_SECRET
+ADMIN_SESSION_HOURS
+DELIVERY_FEE_CENTS
+STORE_PHONE
+STORE_WHATSAPP
+STORE_EMAIL
+STORE_CITY
+SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
+SUPABASE_STORAGE_BUCKET
+```
+
+Without the Supabase values the storefront serves a small read-only seed catalogue and ordering stays disabled. To turn on live products, orders and the studio:
+
+1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor.
+2. Add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_STORAGE_BUCKET` to Vercel.
+3. Run `npm run migrate-supabase` locally to copy existing products, orders and photos.
+4. Redeploy.
+
+---
+
 ## Production
 
 The full runbook is in [`deploy/README.md`](deploy/README.md). It covers:
