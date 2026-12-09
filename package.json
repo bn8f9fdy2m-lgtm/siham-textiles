@@ -1,0 +1,23 @@
+{
+  "name": "siham-driac-and-textiles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Siham Driac and Textiles | dirac & abaya atelier storefront and order studio",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "dev": "bash scripts/dev.sh",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "preview": "npm run build && npm run start",
+    "totp": "node server/src/totp-cli.js",
+    "hash-password": "node server/src/hash-password-cli.js",
+    "backup": "node server/src/backup.js",
+    "migrate-supabase": "npm --prefix server run migrate-supabase",
+    "audit": "npm --prefix server audit && npm --prefix client audit",
+    "security": "node scripts/security-check.js && npm run audit"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

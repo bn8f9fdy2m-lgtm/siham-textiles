@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe7d8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var isStudio = window.location.pathname.indexOf('/admin') === 0
+          var saved = window.localStorage.getItem('siham-theme')
+          var theme = 'light'
+
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved
+          } else if (isStudio && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark'
+          }
+
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#121110' : '#efe7d8')
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+    <title>Siham Driac.</title>
+    <meta
+      name="description"
+      content="Discover hand finished dirac and abaya sets from Siham Driac and Textiles."
+    />
+    <meta property="og:title" content="Siham Driac." />
+    <meta
+      property="og:description"
+      content="Siham Driac and Textiles: hand finished dirac and abaya sets, made to be remembered."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 48px; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; text-align: center">
+        <h1>Siham Driac.</h1>
+        <p>Please enable JavaScript to explore the collection and place an order.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

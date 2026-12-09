@@ -1,0 +1,43 @@
+/* ------------------------------------------------------------------ */
+/* Scroll reveal                                                       */
+/* ------------------------------------------------------------------ */
+
+/*
+ * The `has-reveal` class is only added when IntersectionObserver is
+ * available and the visitor has not asked for reduced motion. That keeps
+ * content fully visible when animation is unavailable or unwanted.
+ */
+html.has-reveal .reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.75s var(--ease),
+    transform 0.75s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.has-reveal .reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Large media blocks travel a little further for presence. */
+html.has-reveal .reveal-feature {
+  transform: translate3d(0, 32px, 0);
+}
+
+/* Once revealed, release the compositor hint. */
+html.has-reveal .reveal.is-revealed {
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-reveal .reveal,
+  html.has-reveal .reveal.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

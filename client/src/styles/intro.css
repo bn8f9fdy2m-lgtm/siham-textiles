@@ -1,0 +1,221 @@
+/* ------------------------------------------------------------------ */
+/* Opening cloth reveal                                                */
+/* ------------------------------------------------------------------ */
+
+html.intro-running {
+  overflow: hidden;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* Softens the storefront behind the cloth, then clears as the intro ends. */
+.intro-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  -webkit-backdrop-filter: blur(16px) saturate(0.92);
+  backdrop-filter: blur(16px) saturate(0.92);
+  animation: intro-blur 2.85s var(--ease) both;
+}
+
+@keyframes intro-blur {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The two halves of the cloth. */
+.intro-panel {
+  position: absolute;
+  z-index: 2;
+  /* Overshoot the viewport so the cloth can shift while it moves without
+     exposing the page at the top or bottom edge. */
+  top: -4%;
+  bottom: -4%;
+  width: 51%;
+  background-color: #f3ecdf;
+  background-image:
+    radial-gradient(150% 90% at 30% 0%, rgba(255, 255, 255, 0.6), transparent 58%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 98, 66, 0.05) 0 1px,
+      rgba(255, 255, 255, 0.16) 1px 3px,
+      transparent 3px 7px
+    ),
+    linear-gradient(100deg, #efe7d8 0%, #f8f3e9 32%, #f2eadb 60%, #e7dcc8 100%);
+  box-shadow: inset 0 0 150px rgba(110, 88, 54, 0.14);
+  will-change: transform;
+}
+
+.intro-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 62px,
+    rgba(110, 88, 54, 0.06) 62px 64px,
+    transparent 64px 148px
+  );
+}
+
+.intro-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 55%, rgba(110, 88, 54, 0.14) 100%);
+}
+
+.intro-panel-left {
+  left: 0;
+  box-shadow: inset -1px 0 0 rgba(169, 131, 74, 0.4), inset 0 0 150px rgba(110, 88, 54, 0.14);
+  animation: intro-panel-left 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+}
+
+.intro-panel-right {
+  right: 0;
+  transform: scaleX(-1);
+  /* Mirrored, so the gold seam sits on the CSS right edge = centre of screen. */
+  box-shadow: inset -1px 0 0 rgba(169, 131, 74, 0.4), inset 0 0 150px rgba(110, 88, 54, 0.14);
+  animation: intro-panel-right 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+}
+
+/* One continuous eased move — no wobble, so the opening stays perfectly smooth. */
+@keyframes intro-panel-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-102%, 0, 0);
+  }
+}
+
+@keyframes intro-panel-right {
+  from {
+    transform: scaleX(-1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scaleX(-1) translate3d(-102%, 0, 0);
+  }
+}
+
+/* Centred wordmark, revealed between the parting cloth. */
+.intro-center {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro-mark {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 9vw, 5.75rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  animation: intro-mark 2.2s var(--ease) 0.6s both;
+}
+
+.intro-dot {
+  color: var(--gold);
+}
+
+.intro-rule {
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
+  animation: intro-rule 2.15s var(--ease) 0.65s both;
+}
+
+.intro-tag {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  animation: intro-tag 2.1s var(--ease) 0.7s both;
+}
+
+@keyframes intro-mark {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(1.004);
+  }
+}
+
+@keyframes intro-rule {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  26% {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+  68% {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+}
+
+@keyframes intro-tag {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

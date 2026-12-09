@@ -1,0 +1,432 @@
+/* ------------------------------------------------------------------ */
+/* Order tracking                                                      */
+/* ------------------------------------------------------------------ */
+
+.track-page .legal-top {
+  max-width: 1060px;
+}
+
+.track-main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 74px) 24px clamp(56px, 8vw, 96px);
+}
+
+.track-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.track-top-actions .icon-btn {
+  margin-right: -4px;
+}
+.track-top-actions .theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.track-intro {
+  max-width: 620px;
+}
+
+.track-intro h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(40px, 6vw, 62px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.track-intro p {
+  max-width: 56ch;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.track-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(18px, 2.6vw, 30px);
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.track-form,
+.track-result,
+.track-aside {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.track-form-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.track-form-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.track-form-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.track-form-head h2,
+.track-aside h2,
+.track-result-head h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.track-form-head p,
+.track-result-head p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.track-form .field {
+  margin-bottom: 16px;
+}
+.track-form .field > span {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.track-form .field input {
+  min-height: 48px;
+  background: var(--bg);
+  font-size: 15px;
+}
+.track-form .button {
+  margin-top: 4px;
+  min-height: 48px;
+}
+
+.track-error {
+  margin: 0 0 14px;
+  padding: 10px 13px;
+  border: 1px solid rgba(164, 38, 27, 0.28);
+  border-radius: 6px;
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.track-help {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.track-help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.track-help svg {
+  width: 13px;
+  height: 13px;
+}
+
+.track-status {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.track-status.is-cancelled {
+  border-color: rgba(164, 38, 27, 0.4);
+  background: transparent;
+  color: var(--error);
+}
+
+.track-result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.track-steps {
+  display: grid;
+  gap: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.track-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 22px;
+}
+.track-steps li::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 0;
+  left: 15px;
+  width: 1px;
+  background: var(--line);
+}
+.track-steps li:last-child {
+  padding-bottom: 0;
+}
+.track-steps li:last-child::before {
+  display: none;
+}
+.track-step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.track-step-dot svg {
+  width: 14px;
+  height: 14px;
+}
+.track-step-copy {
+  display: grid;
+  gap: 2px;
+  padding-top: 4px;
+}
+.track-step-copy strong {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.track-step-copy span {
+  color: var(--muted-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.track-steps li.is-done .track-step-dot,
+.track-steps li.is-current .track-step-dot {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.track-steps li.is-current .track-step-dot {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.track-steps li.is-done .track-step-copy strong,
+.track-steps li.is-current .track-step-copy strong {
+  color: var(--ink);
+}
+.track-steps li.is-current .track-step-copy span {
+  color: var(--ink-soft);
+}
+.track-steps li.is-done::before {
+  background: var(--ink);
+}
+
+.track-summary {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.track-summary h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.track-summary ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.track-summary li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+.track-summary li span {
+  display: grid;
+  gap: 2px;
+}
+.track-summary li small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.track-summary li strong {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.track-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 12px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.track-total strong {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+}
+.track-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.track-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+.track-actions .button {
+  min-height: 44px;
+}
+.track-reset {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 4px 0 3px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.track-reset:hover {
+  color: var(--accent-deep);
+  border-color: var(--accent-deep);
+}
+
+.track-aside {
+  background: var(--surface-soft);
+}
+.track-aside h2 {
+  margin-top: 10px;
+  max-width: 16ch;
+}
+.track-aside .track-steps {
+  margin-top: 22px;
+}
+.track-aside .track-step-dot {
+  background: var(--surface);
+}
+.track-aside-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.track-aside-foot svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.track-cancelled {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--error-soft);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .track-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .track-main {
+    padding: 26px 18px 56px;
+  }
+  .track-intro h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+  .track-intro p {
+    font-size: 14px;
+  }
+  .track-form,
+  .track-result,
+  .track-aside {
+    padding: 20px;
+  }
+  .track-result-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .track-form-head {
+    gap: 11px;
+  }
+  .track-form-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .track-total strong {
+    font-size: 20px;
+  }
+  .track-page .legal-foot {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
