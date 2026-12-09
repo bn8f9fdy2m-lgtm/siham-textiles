@@ -507,6 +507,9 @@
     min-height: 0;
     height: min(46vh, 380px);
   }
+  .modal-media > img {
+    object-fit: contain;
+  }
   .modal-detail {
     overflow: visible;
     padding: 26px 22px 30px;
@@ -545,7 +548,8 @@
     border-radius: 24px;
   }
   .modal-media {
-    height: 36vh;
+    height: auto;
+    aspect-ratio: 3 / 4;
   }
   .modal-detail {
     padding: 22px 18px 28px;
