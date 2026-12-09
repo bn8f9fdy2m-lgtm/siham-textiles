@@ -68,45 +68,28 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: modal-image-in 0.65s var(--ease) both;
+  animation: modal-image-in 0.55s var(--ease) both;
 }
 @keyframes modal-image-in {
   from {
-    opacity: 0.78;
-    transform: scale(1.035);
-    filter: blur(5px);
+    opacity: 0.85;
+    transform: scale(1.02);
   }
   to {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0);
   }
 }
-.modal-frost {
+.modal-media::after {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  background:
-    linear-gradient(135deg, rgb(169 131 74 / 8%), rgb(169 131 74 / 2%) 58%, rgb(169 131 74 / 6%)),
-    color-mix(in srgb, var(--surface) 9%, transparent);
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  backdrop-filter: blur(12px) saturate(135%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 11%, transparent), inset 0 0 54px color-mix(in srgb, var(--ink) 7%, transparent);
-  opacity: 0.82;
-  animation: modal-frost-in 0.42s var(--ease) both;
-  pointer-events: none;
-}
-.modal-frost::before {
-  position: absolute;
-  inset: -35% 22%;
+  z-index: 1;
   content: '';
-  transform: rotate(18deg);
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 7%, transparent), transparent);
-}
-@keyframes modal-frost-in {
-  from { opacity: 0; }
-  to { opacity: 0.82; }
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(21 16 12 / 16%), transparent 24%),
+    radial-gradient(135% 100% at 50% 42%, transparent 66%, rgb(21 16 12 / 9%));
+  box-shadow: inset 0 0 36px rgb(21 16 12 / 8%);
 }
 .modal-media .product-placeholder {
   position: absolute;
@@ -126,8 +109,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .product-modal,
-  .modal-media > img,
-  .modal-frost {
+  .modal-media > img {
     animation: none;
   }
 }

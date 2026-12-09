@@ -59,7 +59,6 @@ export default function ProductModal() {
           ) : (
             <ProductPlaceholder product={product} large />
           )}
-          <div className="modal-frost" aria-hidden="true" />
           <span className="product-badges">
             {product.soldOut ? (
               <span className="badge badge-dark">Sold out</span>
